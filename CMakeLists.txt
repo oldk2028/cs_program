@@ -16,10 +16,24 @@ qt_add_qml_module(apptest
     URI test
     QML_FILES
         Main.qml
+        Game.qml
+        GameStart.qml
+        Logo.qml
+        MainMenu.qml
+        OptionMenu.qml
+        MyButton.qml
+        GameEnd.qml
+        ChooseLevel.qml
+        Win.qml
+        Loss.qml
+        EndCredits.qml
     RESOURCES 
         images/oldk.png
         images/logo.png
         images/menu.png
+        images/map1.png
+        images/map2.png
+        images/map3.png
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
