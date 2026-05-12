@@ -106,6 +106,7 @@ Window {
                 Button {
                     text: "选项"
                     onClicked: console.log("选项")
+
                 }
                 Button {
                     text: "退出"
@@ -113,5 +114,6 @@ Window {
                 }
             }
         }
+        
     }
 }
