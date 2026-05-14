@@ -2,5 +2,6 @@
     "cmake.generator": "Ninja",
     "cmake.configureSettings": {
         "CMAKE_PREFIX_PATH": "D:/Qt/6.11.0/mingw_64"
-    }
+    },
+    "workbench.colorTheme": "Visual Studio Light - C++"
 }

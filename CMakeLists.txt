@@ -10,6 +10,8 @@ qt_standard_project_setup(REQUIRES 6.10)
 
 qt_add_executable(apptest
     main.cpp
+    Data.h
+    Data.cpp
 )
 
 qt_add_qml_module(apptest
@@ -25,7 +27,7 @@ qt_add_qml_module(apptest
         GameEnd.qml
         ChooseLevel.qml
         Win.qml
-        Loss.qml
+        Lose.qml
         EndCredits.qml
     RESOURCES 
         images/oldk.png

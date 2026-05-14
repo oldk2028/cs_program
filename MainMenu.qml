@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtMultimedia
+
 Rectangle {
     id: mainMenu
     visible: false
@@ -28,7 +29,11 @@ Rectangle {
             id: startButton
             text: "   开      始   "
             onClicked: {
-                mainStack.push("ChooseLevel.qml")
+                if (gameData.unlocked > gameData.totalLevel) {
+                    gameData.unlocked = 1;
+                    gameData.curLevel = 0;
+                }
+                mainStack.push("ChooseLevel.qml");
                 // 游戏逻辑
             }
         }
@@ -36,7 +41,7 @@ Rectangle {
             id: optionButton
             text: "   选      项   "
             onClicked: {
-                mainStack.push("OptionMenu.qml")
+                mainStack.push("OptionMenu.qml");
             }
         }
         MyButton {

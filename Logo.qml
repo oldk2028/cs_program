@@ -26,7 +26,8 @@ Image {
         duration: 1000
         running: false
         onFinished: {
-            mainStack.push("GameStart.qml")
+            mainStack.replace("GameStart.qml")
         }
     }
+    
 }

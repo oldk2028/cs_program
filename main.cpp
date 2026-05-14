@@ -1,7 +1,8 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
-
+#include<QQmlContext>
+#include"Data.h"
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
@@ -17,6 +18,6 @@ int main(int argc, char *argv[])
         []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
     engine.loadFromModule("test", "Main");
-
+    engine.rootContext()->setContextProperty("gameData", gameData::instance());
     return QCoreApplication::exec();
 }

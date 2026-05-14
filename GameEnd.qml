@@ -9,7 +9,7 @@ Image {
         interval: 2000
         running: true
         onTriggered: {
-            mainStack.push("MainMenu.qml")
+            mainStack.push("EndCredits.qml")
         }
     }
 }
