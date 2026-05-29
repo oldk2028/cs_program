@@ -1,0 +1,23 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/Main.qml</file>
+        <file>qml/ChooseLevel.qml</file>
+        <file>qml/EndCredits.qml</file>
+        <file>qml/GameEnd.qml</file>
+        <file>qml/GameStart.qml</file>
+        <file>qml/Lose.qml</file>
+        <file>qml/MainMenu.qml</file>
+        <file>qml/Logo.qml</file>
+        <file>qml/MyButton.qml</file>
+        <file>qml/OptionMenu.qml</file>
+        <file>qml/Win.qml</file>
+
+        <file>images/oldk.png</file>
+        <file>images/levelInfo.png</file>
+        <file>images/map2.png</file>
+        <file>images/logo.png</file>
+        <file>images/map3.png</file>
+        <file>images/map1.png</file>
+        <file>images/menu.png</file>
+    </qresource>
+</RCC>
