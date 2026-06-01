@@ -1,22 +1,18 @@
-#include <QGuiApplication>
-#include <QQmlApplicationEngine>
-#include <QQuickStyle>
+#include "game_view.h"
+#include "sound_manager.h"
+
+
+#include <QApplication>
 
 int main(int argc, char *argv[])
 {
-    QGuiApplication app(argc, argv);
+    QApplication app(argc, argv);
 
-    QQuickStyle::setStyle("Material");
-    app.setOrganizationName("teamName");
-    app.setApplicationName("gameName");
-    QQmlApplicationEngine engine;
-    QObject::connect(
-        &engine,
-        &QQmlApplicationEngine::objectCreationFailed,
-        &app,
-        []() { QCoreApplication::exit(-1); },
-        Qt::QueuedConnection);
-    engine.loadFromModule("test", "Main");
+    SoundManager::init();
 
-    return QCoreApplication::exec();
+    GameView view;
+    view.setWindowTitle("Kingdom Rush Qt");
+    view.show();
+
+    return app.exec();
 }
