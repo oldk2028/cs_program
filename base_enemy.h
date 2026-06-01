@@ -24,6 +24,22 @@ public:
 
     void setPath(const QVector<QPointF> &path);
 
+    void addBlocker();
+    void removeBlocker();
+    bool isBlocked() const;
+    //以下虚函数涉及兵营索敌等拦截系统
+    //敌人进入近战攻击状态，士兵拦截成功时调用
+    virtual void startAttackAnimation(const QPointF &targetScenePos);
+
+    //敌人离开近战攻击状态，士兵死亡或敌人死亡时调用
+    virtual void stopAttackAnimation();
+
+    //敌人的近战伤害，士兵被拦截时会按这个数值扣血
+    virtual int attackDamage() const;
+
+    //敌人的攻击间隔，单位 ms
+    virtual int attackIntervalMs() const;
+
 protected:
     enum Direction {
         MoveRight,
@@ -58,6 +74,7 @@ private:
     int m_maxHp;
     int m_armor;
     bool m_isDead;
+    int m_blockerCount;
 
     QTimer *m_moveTimer;
 

@@ -1,7 +1,7 @@
 #include "game_view.h"
 #include "archer_tower_lv1.h"
 #include "wolf.h"
-
+#include "dropareapixmapitem.h"
 #include <QGraphicsScene>
 #include <QBrush>
 #include <QColor>
@@ -55,10 +55,15 @@ GameView::GameView(QWidget *parent)
         QPointF(760, 420),
         QPointF(120, 420)
     };
-
     wolf->setPath(path);
     m_scene->addItem(wolf);
 
+
+    QPixmap normalPix(":/images/droparea.png");
+    QPixmap hoverPix(":/images/hovereddroparea.png");
+    DropAreaPixmapItem *test = new DropAreaPixmapItem(normalPix,hoverPix,m_scene);
+    test->setPos(200, 150);      // 设置图片在场景中的位置
+    m_scene->addItem(test);
 }
 
 

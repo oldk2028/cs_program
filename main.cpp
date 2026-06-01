@@ -14,7 +14,10 @@
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
-
+    // 需要修改
+    QCoreApplication::setOrganizationName("YourCompany");
+    QCoreApplication::setOrganizationDomain("yourcompany.com");
+    QCoreApplication::setApplicationName("YourGameName");
     QWidget window;
     window.resize(1280, 720);
     QStackedLayout *stackLayout = new QStackedLayout(&window);

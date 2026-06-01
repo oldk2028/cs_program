@@ -27,6 +27,14 @@ qt_add_executable(apptest
     sound_manager.h
     sound_manager.cpp
     switchhelper.h
+    dropareapixmapitem.h
+    dropareapixmapitem.cpp
+    magic_bolt.h magic_bolt.cpp
+    mage_tower_lv1.h mage_tower_lv1.cpp
+    bomb.h bomb.cpp
+    barracks_tower_lv1.h barracks_tower_lv1.cpp
+    barrack_soldier.h barrack_soldier.cpp
+    artillery_tower_lv1.h artillery_tower_lv1.cpp
 )
 qt_add_resources(apptest resources
     PREFIX "/"
@@ -42,6 +50,7 @@ qt_add_resources(apptest resources
         qml/MyButton.qml
         qml/OptionMenu.qml
         qml/Win.qml
+        qml/Loading.qml
         images/oldk.png
         images/levelInfo.png
         images/map2.png
@@ -49,6 +58,51 @@ qt_add_resources(apptest resources
         images/map3.png
         images/map1.png
         images/menu.png
+        images/kr.png
+        images/box.png
+        images/goback.png
+        images/ig_box_back.png
+        images/win1.png
+        images/mainmenu.png
+        images/archer0.png
+        images/archer1.png
+        images/artillery0.png
+        images/artillery1.png
+        images/barracks0.png
+        images/barracks1.png
+        images/mage0.png
+        images/mage1.png
+        images/circle.png
+        images/commit0.png
+        images/commit1.png
+        images/upgrade0.png
+        images/upgrade1.png
+        images/map.png
+        images/levelflag.png
+        images/lightlevelflag.png
+        images/locked.png
+        images/droparea.png
+        images/loading.png
+        images/loadingcircle.png
+        images/hovereddroparea.png
+        images/range.png
+        images/destory.png
+        assets/enemies_desert-hd.png
+        assets/enemies_desert-hd.plist
+        assets/towers-hd.png
+        assets/towers-hd.plist
+
+        assets/sounds/tower_building.wav
+        assets/sounds/archer_ready.wav
+        assets/sounds/arrow_release_02.wav
+        assets/sounds/arrow_hit_02.wav
+        assets/sounds/mage_ready.wav
+        assets/sounds/mage_shot.wav
+        assets/sounds/artillery_ready.wav
+        assets/sounds/sound_bomb.wav
+        assets/sounds/barrack_ready.wav
+        assets/sounds/tower_open_door.wav
+        assets/sounds/soldiers_fighting.wav
 )
 
 # 必须链接到你的可执行文件

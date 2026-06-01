@@ -1,18 +1,22 @@
 import QtQuick
 import QtQuick.Controls
 import QtMultimedia
-Image {
+Rectangle {
     id: logo
-    source: "qrc:/images/logo.png"
     opacity: 1.0
     anchors.fill: parent
-    fillMode: Image.PreserveAspectCrop
+    color: "black"
+    Image {
+        id: ironhide
+        anchors.centerIn: parent
+        source: "qrc:/images/logo.png"
+    }
     SoundEffect {
         id: game_start
         source: ""
     }
     Timer {
-        interval: 2000
+        interval: 1000
         running: true
         onTriggered: {
             logoFadeOut.start();
@@ -26,7 +30,7 @@ Image {
         duration: 1000
         running: false
         onFinished: {
-            mainStack.replace("qrc:/qml/GameStart.qml")
+            mainStack.replace("qrc:/qml/MainMenu.qml")
         }
     }
     

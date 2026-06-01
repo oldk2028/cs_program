@@ -1,26 +1,33 @@
 import QtQuick
 import QtQuick.Controls
 
-Button {
+Rectangle {
     id: myButton
-
-    font.family: "Microsoft YaHei"
-    font.pixelSize: 30
-    background: Rectangle {
-        id: bg
-        radius: 16
-        implicitHeight: 40
-        implicitWidth: 300
-        color: "green"
+    height: 60
+    width: 250
+    property alias text: buttonText.text
+    signal clicked
+    color: "transparent"
+    Image {
+        id: box
+        anchors.fill: parent
+        source: "qrc:/images/box.png"
     }
-    states: State {
-        name: "hovered"
-        when: myButton.hovered
-        PropertyChanges { target: bg; color: "orange" }
+    Text {
+        id: buttonText
+        font.pixelSize: 30
+        anchors.centerIn: parent
+        color:clickArea.containsMouse ? "black" : "white"
     }
-
-    transitions: Transition {
-        from: ""; to: "hovered"
-        ColorAnimation { target: bg; property: "color"; duration: 200 }
+    MouseArea {
+        id: clickArea
+        anchors.fill: parent
+        hoverEnabled: true
+        onClicked: {
+            myButton.clicked()
+        }
+        onEntered: console.log("enter")
+        onExited: console.log("exit")
     }
+    z:10
 }

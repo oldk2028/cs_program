@@ -9,12 +9,18 @@
 #include <QTransform>
 #include <QDebug>
 
+//缓存箭
 static QPixmap loadArrowPixmapFromAtlas()
 {
-    QPixmap sheet(":/assets/towers-hd.png");
+    static QPixmap arrowPixmap;
+
+    if (!arrowPixmap.isNull()) {
+        return arrowPixmap;
+    }
+
+    static QPixmap sheet(":/assets/towers-hd.png");
 
     if (sheet.isNull()) {
-        qDebug() << "Failed to load towers-hd.png for Arrow";
         return QPixmap();
     }
 
@@ -24,8 +30,10 @@ static QPixmap loadArrowPixmapFromAtlas()
     transform.rotate(90);
     frame = frame.transformed(transform, Qt::SmoothTransformation);
 
-    return frame;
+    arrowPixmap = frame;
+    return arrowPixmap;
 }
+
 
 Arrow::Arrow(QGraphicsItem *parent)
     : QObject(),

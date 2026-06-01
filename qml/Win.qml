@@ -3,11 +3,11 @@ import QtQuick.Controls
 Rectangle {
     id: winPage
     anchors.fill: parent
-    Text {
-        x: 400
-        y: 400
-        font.pixelSize: 30
-        text: "win"
+    Image {
+        id: win
+        anchors.horizontalCenter: parent.horizontalCenter
+        y:300
+        source: "qrc:/images/win1.png"
     }
     Timer {
         running: true
@@ -19,18 +19,12 @@ Rectangle {
         anchors.fill: parent
         enabled: false
         onClicked: {
-            if (gameData.curLevel === gameData.totalLevel) {
-                mainStack.replace("qrc:/qml/GameEnd.qml");
-            } else {
-                if (gameData.curLevel === gameData.unlocked) {
-                    gameData.unlocked += 1;
-                    gameData.curLevel += 1;
-                }
-                else {
-                    gameData.curLevel = gameData.unlocked
-                }
-                mainStack.pop();
+            console.log("data",gameData.unlocked, "  ", gameData.curLevel)
+            if (gameData.curLevel + 1 === gameData.unlocked) {
+                gameData.unlocked += 1;
+                gameData.curLevel += 1;
             }
+            mainStack.pop();
         }
     }
 }

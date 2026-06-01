@@ -46,7 +46,12 @@ BaseTower::BaseTower(QGraphicsItem *parent)
 
 BaseTower::~BaseTower()
 {
-    //对象销毁前先停掉所有计时器，避免 timeout 访问已经释放的塔
+    stopTowerTimers();
+}
+
+//停止塔自身所有计时器，避免拆除或销毁timeout继续访问对象
+void BaseTower::stopTowerTimers()
+{
     if (m_shootTimer) {
         m_shootTimer->stop();
         m_shootTimer->disconnect();
@@ -61,7 +66,6 @@ BaseTower::~BaseTower()
         m_smokeTimer->stop();
         m_smokeTimer->disconnect();
     }
-
 }
 
 QPixmap BaseTower::loadTowerFrame(int x, int y, int w, int h, bool rotated) const
@@ -139,6 +143,18 @@ qreal BaseTower::nextScope() const
     return m_nextScope;
 }
 
+//返回塔是否已经建造完成
+bool BaseTower::isBuilt() const
+{
+    return m_isBuilt;
+}
+
+QPixmap BaseTower::buildPixmap() const
+{
+    return loadTowerFrame(1931, 845, 42, 72, true);
+}
+
+
 void BaseTower::startBuildAnimation()
 {
     m_isBuilt = false;
@@ -150,7 +166,7 @@ void BaseTower::startBuildAnimation()
     //记录正式塔图片。建造结束后会切回这张图。
     m_finalTowerPixmap = pixmap();
 
-    QPixmap constructingPixmap = loadTowerFrame(1931, 845, 42, 72, true);
+    QPixmap constructingPixmap = buildPixmap();
 
     if (!constructingPixmap.isNull()) {
         setPixmap(constructingPixmap);
@@ -248,8 +264,6 @@ void BaseTower::finishBuildAnimation()
         QPointF offset = oldBottomCenter - newBottomCenter;
         moveBy(offset.x(), offset.y());
     }
-    //箭塔建造完成音效
-    SoundManager::playArcherReady();
     //先播放烟雾，再进入可攻击状态
     playBuildSmokeAnimation();
 
@@ -373,23 +387,49 @@ void BaseTower::updateTower()
 {
     qDebug() << "BaseTower updateTower called";
 }
-
 void BaseTower::showUpdateMenu()
 {
-    if (m_isUpdateMenuShown) {
+    // 提供默认实现，例如空函数或打印日志
+    qDebug() << "BaseTower::showUpdateMenu() called";
+}
+
+void BaseTower::onBuildFinished()
+{
+    // 提供默认实现
+    qDebug() << "BaseTower::onBuildFinished() called";
+}
+//外部建造接口
+void BaseTower::buildTower()
+{
+    if (m_isBuilt) {
         return;
     }
 
-    m_isUpdateMenuShown = true;
+    if (m_buildTimer && m_buildTimer->isActive()) {
+        return;
+    }
 
-    //先用文字占位，后面再换成正式升级面板
-    QGraphicsTextItem *menuText = new QGraphicsTextItem(this);
-    menuText->setPlainText(QString("Upgrade: %1").arg(m_updateMoney));
-    menuText->setDefaultTextColor(Qt::yellow);
-    menuText->setPos(-20, -45);
+    startBuildAnimation();
 }
-void BaseTower::onBuildFinished()
+
+//外部升级接口
+void BaseTower::upgradeTower()
 {
-    //默认什么都不做。
-
+    updateTower();
 }
+
+// 部拆除接口：停止计时器、移出场景、延迟删除自身
+void BaseTower::demolishTower()
+{
+    stopTowerTimers();
+
+    setEnabled(false);
+    setVisible(false);
+
+    if (scene()) {
+        scene()->removeItem(this);
+    }
+
+    deleteLater();
+}
+

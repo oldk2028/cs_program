@@ -88,6 +88,8 @@ void ArcherTowerLv1::onBuildFinished()
 {
     //建造完成后再创建两个弓箭手，避免施工图阶段就显示
     createShooters();
+    //箭塔建造完成音效
+    SoundManager::playArcherReady();
 }
 
 void ArcherTowerLv1::loadShooterFrames()

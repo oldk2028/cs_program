@@ -11,7 +11,6 @@
         <file>qml/MyButton.qml</file>
         <file>qml/OptionMenu.qml</file>
         <file>qml/Win.qml</file>
-
         <file>images/oldk.png</file>
         <file>images/levelInfo.png</file>
         <file>images/map2.png</file>
@@ -19,5 +18,48 @@
         <file>images/map3.png</file>
         <file>images/map1.png</file>
         <file>images/menu.png</file>
+        <file>images/kr.png</file>
+        <file>images/box.png</file>
+        <file>images/goback.png</file>
+        <file>images/ig_box_back.png</file>
+        <file>images/mainmenu.png</file>
+        <file>images/win1.png</file>
+        <file>images/archer0.png</file>
+        <file>images/archer1.png</file>
+        <file>images/artillery0.png</file>
+        <file>images/artillery1.png</file>
+        <file>images/barracks0.png</file>
+        <file>images/barracks1.png</file>
+        <file>images/circle.png</file>
+        <file>images/commit0.png</file>
+        <file>images/commit1.png</file>
+        <file>images/mage0.png</file>
+        <file>images/mage1.png</file>
+        <file>images/upgrade0.png</file>
+        <file>images/upgrade1.png</file>
+        <file>images/map.png</file>
+        <file>images/levelflag.png</file>
+        <file>images/lightlevelflag.png</file>
+        <file>images/locked.png</file>
+        <file>images/droparea.png</file>
+        <file>images/loading.png</file>
+        <file>images/loadingcircle.png</file>
+        <file>qml/loading.qml</file>
+        <file>images/hovereddroparea.png</file>
+        <file>images/range.png</file>
+        <file>images/destory.png</file>
+        <file>assets/enemies_desert-hd.png</file>
+        <file>assets/towers-hd.png</file>
+        <file>assets/sounds/archer_ready.wav</file>
+        <file>assets/sounds/arrow_hit_02.wav</file>
+        <file>assets/sounds/arrow_release_02.wav</file>
+        <file>assets/sounds/artillery_ready.wav</file>
+        <file>assets/sounds/barrack_ready.wav</file>
+        <file>assets/sounds/mage_ready.wav</file>
+        <file>assets/sounds/mage_shot.wav</file>
+        <file>assets/sounds/soldiers_fighting.wav</file>
+        <file>assets/sounds/sound_bomb.wav</file>
+        <file>assets/sounds/tower_building.wav</file>
+        <file>assets/sounds/tower_open_door.wav</file>
     </qresource>
 </RCC>

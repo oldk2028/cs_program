@@ -8,29 +8,30 @@
 BaseEnemy::BaseEnemy(QGraphicsItem *parent)
     : QObject(),
     QGraphicsPixmapItem(parent),
-    m_hp(1),
-    m_maxHp(1),
-    m_armor(0),
-    m_isDead(false),
-    m_moveTimer(new QTimer(this)),
-    m_hpBarBackground(nullptr),
-    m_hpBar(nullptr),
-    m_pathIndex(0),
-    m_speed(0),
-    m_direction(MoveRight),
+    m_hp(1),//血量
+    m_maxHp(1),//最大血量
+    m_armor(0),//护甲
+    m_isDead(false),//死了没
+    m_blockerCount(0),//拦截单位
+    m_moveTimer(new QTimer(this)),//处理移动
+    m_hpBarBackground(nullptr),//血条背景
+    m_hpBar(nullptr),//血条
+    m_pathIndex(0),//路径
+    m_speed(0),//速度
+    m_direction(MoveRight),//方向
     m_frameIndex(0),
     m_frameTick(0),
     m_deathFrameIndex(0),
     m_deathFrameTick(0),
     m_pendingDelete(false)
 {
-    // 血条背景
+    //血条背景
     m_hpBarBackground = new QGraphicsRectItem(this);
     m_hpBarBackground->setRect(-20, -32, 40, 5);
     m_hpBarBackground->setBrush(QBrush(Qt::darkGray));
     m_hpBarBackground->setPen(Qt::NoPen);
 
-    // 血条本体
+    //血条本体
     m_hpBar = new QGraphicsRectItem(this);
     m_hpBar->setRect(-20, -32, 40, 5);
     m_hpBar->setBrush(QBrush(Qt::green));
@@ -92,16 +93,16 @@ void BaseEnemy::setPath(const QVector<QPointF> &path)
         setPos(m_path.first());
     }
 
-    // 当前已经在第 0 个点，所以下一个目标应该是第 1 个点
     m_pathIndex = (m_path.size() > 1) ? 1 : 0;
 }
 
 QPointF BaseEnemy::centerPos() const
 {
-    // 由于已经设置 setOffset(-w/2, -h/2)，scenePos 就接近身体中心
+
     return scenePos();
 }
 
+//更新敌人状态：死亡时播死亡动画；被士兵阻挡时不再播放移动动画
 void BaseEnemy::updateEnemy()
 {
     if (m_pendingDelete) {
@@ -113,12 +114,21 @@ void BaseEnemy::updateEnemy()
         return;
     }
 
+    if (m_blockerCount > 0) {
+        return;
+    }
+
     moveAlongPath();
     updateAnimation();
 }
 
+
 void BaseEnemy::moveAlongPath()
 {
+    if (m_blockerCount > 0) {
+        return;
+    }
+
     if (m_path.size() < 2) {
         return;
     }
@@ -246,6 +256,7 @@ void BaseEnemy::die()
     m_isDead = true;
     m_deathFrameIndex = 0;
     m_deathFrameTick = 0;
+    m_blockerCount = 0;
 
     qDebug() << "Enemy died";
 
@@ -302,15 +313,52 @@ void BaseEnemy::finishDeath()
 
     setVisible(false);
     setEnabled(false);
-
-    // 这里先不要 removeItem / deleteLater。
-    // 等 Arrow / Tower 全部切换到 BaseEnemy + QPointer 后，再统一做敌人清理。
 }
 
 bool BaseEnemy::isDead() const
 {
     return m_isDead;
 }
+//增加拦截者
+void BaseEnemy::addBlocker()
+{
+    if (m_isDead) {
+        return;
+    }
 
+    m_blockerCount++;
+}
+//打死拦截者或者被杀死，移除拦截者
+void BaseEnemy::removeBlocker()
+{
+    if (m_blockerCount > 0) {
+        m_blockerCount--;
+    }
+}
+//是否被拦截
+bool BaseEnemy::isBlocked() const
+{
+    return m_blockerCount > 0;
+}
+//默认敌人没有特殊攻击动画；具体敌人override
+void BaseEnemy::startAttackAnimation(const QPointF &targetScenePos)
+{
+    Q_UNUSED(targetScenePos);
+}
 
+//默认敌人停止攻击动画时不做额外处理；具体敌人override
+void BaseEnemy::stopAttackAnimation()
+{
+}
 
+//默认近战伤害，后续不同敌人可以重写
+int BaseEnemy::attackDamage() const
+{
+    return 3;
+}
+
+//默认攻击间隔，单位ms
+int BaseEnemy::attackIntervalMs() const
+{
+    return 1200;
+}

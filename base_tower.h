@@ -18,7 +18,15 @@ enum TowerType
 
     MAGE_1,
     MAGE_2,
-    MAGE_3
+    MAGE_3,
+
+    ARTILLERY_1,
+    ARTILLERY_2,
+    ARTILLERY_3,
+
+    BARRACKS_1,
+    BARRACKS_2,
+    BARRACKS_3
 };
 
 class BaseTower : public QObject, public QGraphicsPixmapItem
@@ -43,6 +51,18 @@ public:
     //点击塔时显示升级菜单
     virtual void showUpdateMenu();
 
+    //建造接口：启动建造流程
+    virtual void buildTower();
+
+    //升级接口：默认转调updateTower()
+    virtual void upgradeTower();
+
+    //拆除接口：停止所有计时器，移除并延迟删除自身
+    virtual void demolishTower();
+
+    //查询塔是否已经建造完成
+    bool isBuilt() const;
+
 protected:
     //设置塔的基础数值，子类初始化时调用
     void setTowerStats(TowerType type,
@@ -56,6 +76,13 @@ protected:
 
     //从 towers-hd.png 中裁剪一帧资源
     QPixmap loadTowerFrame(int x, int y, int w, int h, bool rotated) const;
+
+    // 停止塔自身所有计时器，析构和拆除时都会用到
+    void stopTowerTimers();
+
+
+    //返回建造中显示的图片，不同塔可以重写
+    virtual QPixmap buildPixmap() const;
 
     //启动建造动画，建造完成后自动进入可攻击状态
     void startBuildAnimation();

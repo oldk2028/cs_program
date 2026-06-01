@@ -6,7 +6,7 @@ Rectangle {
         x:400
         y:400
         font.pixelSize: 30
-        text: "lose"
+        text: "游戏结束"
     }
     Timer {
         running: true

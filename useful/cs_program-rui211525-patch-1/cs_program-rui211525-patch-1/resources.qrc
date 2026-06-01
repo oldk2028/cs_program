@@ -1,0 +1,17 @@
+<RCC>
+    <qresource prefix="/">
+        <file>assets/enemies_desert-hd.png</file>
+        <file>assets/towers-hd.png</file>
+        <file>assets/sounds/archer_ready.wav</file>
+        <file>assets/sounds/arrow_hit_02.wav</file>
+        <file>assets/sounds/arrow_release_02.wav</file>
+        <file>assets/sounds/artillery_ready.wav</file>
+        <file>assets/sounds/barrack_ready.wav</file>
+        <file>assets/sounds/mage_ready.wav</file>
+        <file>assets/sounds/mage_shot.wav</file>
+        <file>assets/sounds/soldiers_fighting.wav</file>
+        <file>assets/sounds/sound_bomb.wav</file>
+        <file>assets/sounds/tower_building.wav</file>
+        <file>assets/sounds/tower_open_door.wav</file>
+    </qresource>
+</RCC>

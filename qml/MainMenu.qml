@@ -7,11 +7,19 @@ Rectangle {
     visible: false
     anchors.fill: parent
     Image {
-        source: "qrc:/images/menu.png"
+        id: background
+        anchors.fill:parent
+        source: "qrc:/images/mainmenu.png"
+        z:1
+    }
+    Image {
+        source: "qrc:/images/kr.png"
         opacity: 1.0
         visible: true
-        anchors.fill: parent
+        anchors.horizontalCenter: parent.horizontalCenter
+        y:300
         fillMode: Image.PreserveAspectCrop
+        z:2
     }
     MediaPlayer {
         id: menuBGM
@@ -21,10 +29,10 @@ Rectangle {
     }
     // 按钮列
     Column {
-        // anchors.centerIn: parent // 居中对齐
+        anchors.horizontalCenter: parent.horizontalCenter // 居中对齐
+        z:3
         spacing: 30
-        x: 200
-        y: 700
+        y: 650
         MyButton {
             id: startButton
             text: "   开      始   "
@@ -33,8 +41,7 @@ Rectangle {
                     gameData.unlocked = 1;
                     gameData.curLevel = 0;
                 }
-                mainStack.push("qrc:/qml/ChooseLevel.qml");
-                // 游戏逻辑
+                mainStack.push("qrc:/qml/Loading.qml");
             }
         }
         MyButton {

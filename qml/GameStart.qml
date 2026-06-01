@@ -6,7 +6,7 @@ Image {
     anchors.fill: parent
     fillMode: Image.PreserveAspectCrop
     Timer {
-        interval: 2000
+        interval: 200
         running: true
         onTriggered: {
             mainStack.replace("qrc:/qml/MainMenu.qml")
