@@ -61,5 +61,12 @@
         <file>assets/sounds/sound_bomb.wav</file>
         <file>assets/sounds/tower_building.wav</file>
         <file>assets/sounds/tower_open_door.wav</file>
+        <file>images/archer_tower.png</file>
+        <file>images/artillery_tower.png</file>
+        <file>images/barracks_tower.png</file>
+        <file>images/mage_tower.png</file>
+        <file>images/reset.png</file>
+        <file>images/target.png</file>
+        <file>images/targetoutofrange.png</file>
     </qresource>
 </RCC>

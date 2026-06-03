@@ -61,9 +61,16 @@ GameView::GameView(QWidget *parent)
 
     QPixmap normalPix(":/images/droparea.png");
     QPixmap hoverPix(":/images/hovereddroparea.png");
-    DropAreaPixmapItem *test = new DropAreaPixmapItem(normalPix,hoverPix,m_scene);
-    test->setPos(200, 150);      // 设置图片在场景中的位置
-    m_scene->addItem(test);
+    DropAreaPixmapItem *test1 = new DropAreaPixmapItem(normalPix,hoverPix,m_scene);
+    test1->setPos(200, 150);    // 设置图片在场景中的位置
+    QGraphicsRectItem* a= new QGraphicsRectItem(250,180,200,150);
+    a->setBrush(QColor(0, 255, 0, 80));
+    m_scene->addItem(a);
+
+    m_scene->addItem(test1);
+    DropAreaPixmapItem *test2 = new DropAreaPixmapItem(normalPix,hoverPix,m_scene);
+    test2->setPos(700, 350);      // 设置图片在场景中的位置
+    m_scene->addItem(test2);
 }
 
 

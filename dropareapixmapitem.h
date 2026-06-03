@@ -28,6 +28,7 @@ private:
     BaseTower* tower;
     QFrame *m_currentMenuFrame = nullptr;
     QLabel *m_bgLabel = nullptr;
+    QGraphicsPixmapItem *m_range = nullptr;
     QGraphicsScene* m_scene;
     void closeCustomMenu();
     QGraphicsProxyWidget *m_customMenuProxy = nullptr;

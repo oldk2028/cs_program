@@ -35,6 +35,9 @@ qt_add_executable(apptest
     barracks_tower_lv1.h barracks_tower_lv1.cpp
     barrack_soldier.h barrack_soldier.cpp
     artillery_tower_lv1.h artillery_tower_lv1.cpp
+    TODO_list.cpp
+    pointselector.cpp
+
 )
 qt_add_resources(apptest resources
     PREFIX "/"
@@ -87,6 +90,14 @@ qt_add_resources(apptest resources
         images/hovereddroparea.png
         images/range.png
         images/destory.png
+        images/archer_tower.png
+        images/barracks_tower.png
+        images/artillery_tower.png
+        images/mage_tower.png
+        images/reset.png
+        images/target.png
+        images/targetoutofrange.png
+
         assets/enemies_desert-hd.png
         assets/enemies_desert-hd.plist
         assets/towers-hd.png

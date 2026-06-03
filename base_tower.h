@@ -63,6 +63,11 @@ public:
     //查询塔是否已经建造完成
     bool isBuilt() const;
 
+    // 兵塔设集合点
+    virtual void setRallyPoint(const QPointF&) {
+        return ;
+    }
+
 protected:
     //设置塔的基础数值，子类初始化时调用
     void setTowerStats(TowerType type,
@@ -95,6 +100,7 @@ protected:
 
     //找到敌人后，具体怎么攻击
     virtual void attackEnemy(BaseEnemy *enemy) = 0;
+
 
 protected slots:
     //攻击计时器触发后调用，基类负责找敌人
